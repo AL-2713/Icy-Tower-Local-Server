@@ -1,0 +1,75 @@
+<settings>
+	<var name="version" value="1.0.2" />
+	<var name="menu_frame" value="1" /> 
+	
+<!--	<var name="available_languages" value="english,swedish,norwegian,polish,hebrew,croatian,czech,dutch,french,german,danish,turkish,spanish,russian,croatian" /> -->
+	<var name="available_languages" value="spanish,english,turkish,polish,danish,swedish,norwegian,german,croatian,czech,french" />
+    
+	<var name="prerender_engine" value="basic" /> <!-- basic or quadrant -->
+
+	<var name="show_fps" value="false" />
+	<var name="show_memory" value="true" />
+	
+    <var name="can_post_to_feed" value="true" />
+    <var name="feed_callback_url" value="http://lbapi.plinga.de/games/icytower/backend/server.1.0.1/itfb/gotofb.php" />
+    <var name="url_feed_images" value="http://imgs3.plinga.de.s3.amazonaws.com/icytower/flash/feed_images/" />
+    
+    <var name="url_add_coins" value="http://apps.facebook.com/icytower/?action=addcoins" />
+    
+    <var name="url_ad_images" value="http://imgs3.plinga.de.s3.amazonaws.com/icytower/flash/images/ads/" />
+    
+    <!-- direct to download -->
+    <var name="url_download" value="http://download.cnet.com/3001-2099_4-10075060.html?spi=fb962738aa3514f52c67a58e9a1fdc17" />
+    <!-- download page first -->
+    <!-- <var name="url_download" value="http://download.cnet.com/Icy-Tower/3000-2099_4-10075060.html" /> -->
+
+    <var name="url_become_a_fan" value="http://www.facebook.com/pages/Icy-Tower/44804922041" />
+     <!-- <var name="url_invite_friends" value="http://apps.facebook.com/icytower/?action=invite&src=mainmenu" />-->
+    <var name="url_faq" value="http://files.fldserver.com/itfb/documentation/userguide/userguide.html" />
+    <var name="url_forum" value="http://www.freelunchdesign.com/smf/index.php?board=23.0" />
+
+    <var name="seconds_to_show_ad" value="5" />
+    <var name="minutes_between_ads" value="3" />
+    
+    <var name="available_towers" value="classic,disco,jungle,western,space,factory,ocean" />
+    <var name="classic_price" value="1" />
+    <var name="disco_price" value="1999" />
+    <var name="jungle_price" value="1999" />
+    <var name="western_price" value="1999" />
+    <var name="space_price" value="1999" />
+    <var name="factory_price" value="1999" />
+    <var name="ocean_price" value="1999" />
+    
+    <var name="url_top_lists"      		 value="http://imgs3.plinga.de.s3.amazonaws.com/icytower/toplists/" />
+    <var name="url_language"  			value="http://imgs3.plinga.de.s3.amazonaws.com/icytower/flash/data/language/" />
+    <!-- <var name="url_language"      		 value="http://itfb.fldserver.com/tools/language/" /> -->
+    
+    <var name="url_backend_challenges"   value="http://lbapi.plinga.de/games/icytower/backend/server.1.0.1/challenges.php" />
+    <var name="url_backend_general"      value="http://lbapi.plinga.de/games/icytower/backend/server.1.0.1/server3.php" />
+    <var name="url_backend_accounts"     value="http://lbapi.plinga.de/games/icytower/backend/server.1.0.1/accounts.php" />
+    <var name="url_backend_get_results"  value="http://lbapi.plinga.de/games/icytower/backend/server.1.0.1/get_results.php" />
+    <var name="url_backend_put_results"  value="http://lbapi.plinga.de/games/icytower/backend/server.1.0.1/put_results.php" />
+    <var name="url_backend_transactions" value="http://lbapi.plinga.de/games/icytower/backend/server.1.0.1/transactions.php" />
+    
+    <var name="url_saveanything" value="http://lbapi.plinga.de/games/icytower/backend/server.1.0.1/itfb/saveanything.php" />
+    <var name="url_savejpg" value="http://lbapi.plinga.de/games/icytower/backend/server.1.0.1/itfb/savejpg.php" />
+    
+    <var name="max_total_concurrent_challenges" value="50" />
+    <var name="max_user_concurrent_challenges" value="5" />
+    <var name="challenge_data_cooldown" value="300" /> <!-- in seconds -->
+    
+    <var name="game_width" value="630" />
+    <var name="game_height" value="520" />
+    
+    <var name="coins_for_bronze_trophy" value="50" />
+    <var name="coins_for_silver_trophy" value="100" />
+    <var name="coins_for_gold_trophy"   value="200" />
+    
+    <var name="sanity_check_max_jump"   value="25" />
+    
+    <var name="welcome_texts" value="12" />
+    
+    <var name="url_other_uimgs" value="http://lbapi.plinga.de/" />
+    <var name="url_own_uimgs" value="http://lbapi.plinga.de/games/icytower/backend/server.1.0.1/itfb/user_images/" />
+    
+</settings>

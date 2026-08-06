@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Icy Tower</title>
+        <style>
+            body { height: 100%; margin: 0; }
+            #gameDiv { margin: auto; display: flex; margin-top: 15px; }
+            #userEdit { margin: auto; margin-top: 15px; width: 250px; height: 200px; }
+        </style>
+    </head>
+    <body>
+		<div id="gameDiv"></div>
+    </body>
+	
+	<div id="userEdit">
+		<form>
+			<label for="fname">First name:</label>
+			<input type="text" name="fname" value=""><br>
+			<label for="lname">Last name:</label>
+			<input type="text" name="lname" value=""><br>
+			<input type="submit" value="Save">
+		</form>
+		<br>
+		<button id="addCoins">Add 500 coins + VIP</button><br>
+		<a id="coinMsg"></a>
+	</div>
+	
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js" ></script>
+	<script type="text/javascript" src="http://icons.cubics.com/script/swfobject.js" ></script>
+	<script type="text/javascript" src="http://itfb.muskedunder.com/itfb/bedrock_fb.js" ></script>
+	
+	<div id="fb-root">
+		<script src="http://connect.facebook.net/en_US/simple.js"></script>
+	</div>
+	
+	<script>
+	var urlParams = new URLSearchParams(window.location.search);
+	document.querySelector('#addCoins').addEventListener('click', function() {databaseConnect({functionName:"addCoins", uid:facebookUser.uid});});
+
+
+	function databaseConnect(postData) {
+		var msgObj = document.getElementById("coinMsg");
+		var xhr = new XMLHttpRequest();
+		xhr.onreadystatechange = function () {
+			
+			if (xhr.readyState !== 4) {
+			  return;
+			}
+
+			if (xhr.status === 200) {
+				var responseJson = JSON.parse(xhr.responseText);
+				if (responseJson['actionDone']) {
+					msgObj.textContent = "Added coins! Refresh the game to see";
+				
+				} else {
+					msgObj.textContent = "Coins could not be added";
+				}
+
+			} else {
+			  msgObj.textContent = 'There was an error getting the api';
+			}
+		};
+		xhr.open('POST', "http://lbapi.plinga.de/games/icytower/backend/server.1.0.1/embedCon.php", true);
+		
+		var postContent = JSON.stringify(postData);
+		xhr.send(postContent);
+	}
+
+	if (urlParams.get("fname") || urlParams.get("lname")) {
+		localStorage.setItem("fname", urlParams.get("fname"));
+		localStorage.setItem("lname", urlParams.get("lname"));
+	}
+	</script>
+	
+	<script>
+	var facebookUser = {};
+	var ads = ["external/it14.jpg", "external/get_on_iphone.jpg", "generic/tired_of_ads.jpg", "generic/vip_member.jpg", "generic/working_hard_for_coins.jpg", "towers/towers_disco.jpg", "towers/towers_jungle.jpg", "towers/towers_space.jpg", "towers/towers_western.jpg"];
+	var selectedAd = ads[Math.floor(Math.random()*ads.length)];
+	
+	facebookUser.uid = 123;
+	facebookUser.first_name = localStorage.getItem("fname") ?? "Flashpoint";
+	facebookUser.last_name = localStorage.getItem("lname") ?? "User";
+	facebookUser.email = "fp@goob.com";
+	facebookUser.sex = "male";
+	facebookUser.pic_square = "pfp_example.png";
+	facebookUser.hometown_location = "cornville";
+	FB.getUserData(facebookUser);
+	
+	
+	// Init bedrock
+	initBedrock("56456021122", "", "http://apps.facebook.com/icytower/", "onInitBedrockComplete");
+	
+	// Init user info
+	userObj = {};
+	userObj.perms = "publish_stream,email";
+	userObj.session = {};
+	userObj.session.uid = "11003322";
+	
+	_handleLoginStatus(userObj);
+	
+	// Render swf
+	flashvars = {};
+	flashvars.adURL = "http://imgs3.plinga.de.s3.amazonaws.com/icytower/flash/images/ads/" + selectedAd;
+	bedrock_renderSWF("preloader.swf", "gameDiv", 760, 520, flashvars);
+	
+	</script>
+</html>
